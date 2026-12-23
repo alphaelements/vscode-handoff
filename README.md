@@ -170,32 +170,32 @@ Clone this repo and open it in VS Code — it includes a `.handoff/` directory w
 
 All commands are available via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
-| Command                          | Description                              |
-| -------------------------------- | ---------------------------------------- |
-| `Handoff: Open Dashboard`        | Open the main dashboard panel            |
-| `Handoff: Open Gantt Chart`      | Open the Gantt chart                     |
-| `Handoff: Open Metrics`          | Open the metrics panel                   |
-| `Handoff: Open Team`             | Open the team panel                      |
-| `Handoff: Open Task`             | Open a task detail panel                 |
-| `Handoff: Focus on Handoff View` | Show the task explorer sidebar           |
-| `Handoff: Refresh Tasks`         | Re-scan `.handoff/` for changes          |
-| `Handoff: Create Task`           | Create a new task via quick pick         |
-| `Handoff: Filter Tasks`          | Set filter conditions                    |
-| `Handoff: Set Sort`              | Change task sort order                   |
-| `Handoff: Set Status`            | Change task status                       |
-| `Handoff: Set Priority`          | Change task priority                     |
-| `Handoff: Set Milestone`         | Assign a milestone                       |
-| `Handoff: Edit Schedule`         | Edit start date, due date, and estimates |
-| `Handoff: Add Dependency`        | Add a task dependency                    |
-| `Handoff: Remove Dependency`     | Remove a task dependency                 |
-| `Handoff: Toggle Done Criterion` | Check/uncheck a done criterion           |
-| `Handoff: Set Display Order`     | Set task display order                   |
-| `Handoff: Log Time`              | Log hours to a task                      |
-| `Handoff: Pause Timer`           | Pause the running timer                  |
-| `Handoff: Stop Timer`            | Stop timer and save elapsed time         |
-| `Handoff: Cancel Timer`          | Discard timer without saving             |
-| `Handoff: Timer Actions`         | Quick pick for timer controls            |
-| `Handoff: Set Referral Status`   | Update a cross-project referral status   |
+| Command                               | Description                                            |
+| ------------------------------------- | ------------------------------------------------------ |
+| `Handoff: Open Dashboard`             | Open the main dashboard panel                          |
+| `Handoff: Open Gantt Chart`           | Open the Gantt chart                                   |
+| `Handoff: Open Metrics`               | Open the metrics panel                                 |
+| `Handoff: Open Team`                  | Open the team panel                                    |
+| `Handoff: Open Task`                  | Open a task detail panel                               |
+| `Handoff: Focus on Handoff View`      | Show the task explorer sidebar                         |
+| `Handoff: Refresh Tasks`              | Re-scan `.handoff/` for changes                        |
+| `Handoff: Create Task`                | Create a new task via quick pick                       |
+| `Handoff: Filter Tasks`               | Set filter conditions                                  |
+| `Handoff: Set Sort`                   | Change task sort order                                 |
+| `Handoff: Set Status`                 | Change task status                                     |
+| `Handoff: Set Priority`               | Change task priority                                   |
+| `Handoff: Set Milestone`              | Assign a milestone                                     |
+| `Handoff: Edit Schedule`              | Edit start date, due date, and estimates               |
+| `Handoff: Add Dependency`             | Add a task dependency                                  |
+| `Handoff: Remove Dependency`          | Remove a task dependency                               |
+| `Handoff: Toggle Done Criterion`      | Check/uncheck a done criterion                         |
+| `Handoff: Set Display Order`          | Set task display order                                 |
+| `Handoff: Log Time`                   | Log hours to a task                                    |
+| `Handoff: Pause Timer`                | Pause the running timer                                |
+| `Handoff: Stop Timer`                 | Stop timer and save elapsed time                       |
+| `Handoff: Cancel Timer`               | Discard timer without saving                           |
+| `Handoff: Timer Actions`              | Quick pick for timer controls                          |
+| `Handoff: Set Referral Status`        | Update a cross-project referral status                 |
 | `Handoff: Check and Repair dev_stage` | Compare `dev_stage` with the task states and repair it |
 
 ## Configuration
