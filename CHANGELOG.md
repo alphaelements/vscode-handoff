@@ -2,6 +2,69 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.18.3] — 2026-12-23
+
+### Added
+
+- Command `Handoff: Check and Repair dev_stage`: lists the requirements of the active project whose dev_stage does not match the states of their tasks, and repairs them after you confirm (requires handoff-mcp v0.51.2 or later)
+- Every control that sets a dev_stage by hand marks the choices that task states will overwrite
+
+### Fixed
+
+- Changing a task's status in the extension now updates the dev_stage of the requirements linked to it, as handoff-mcp does — from the status menu, the Kanban board, quick actions, the timer, claim / release, and Undo / Redo. Requires handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, the status is saved as before and a notice says that the dev_stage was not updated
+- Changes to documents (checks, dev_stage, references, links, metadata) no longer overwrite what handoff-mcp writes to the same document at the same time. This uses the documents lock of handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, the extension detects that the document has changed and applies your change to the new content. A change that cannot be saved is reported with the reason
+- Undo / Redo: a step that could not be saved stays in the history and shows the reason, so you can try it again or remove it
+- When two projects have a task with the same ID, changing or opening one of them no longer affects the other. This covers the task tree menu, Home, Board, Table, Team, Gantt, the Inspector, and Undo / Redo, also after you switch the active project
+- Timers record their hours on the project and task where they were started, also after you switch the active project: tasks with the same ID in two projects are timed and shown separately. A running timer is brought back after a window reload or restart, without counting the time VS Code was closed
+- Set dev_stage in the Requirements Explorer writes to the project the requirement belongs to, even if another project becomes active while the list is open
+- Tasks reopened with handoff-mcp v0.51.1 or earlier are no longer shown with their old completion date, and their age counts up to today
+- Completing a reopened task records the current time instead of keeping the earlier completion date
+- An open Inspector shows the new content when the trace report is generated again, including related items and run history, without selecting the item again
+- Linux: projects, documents, reports and timer requests in a `.handoff` directory created while VS Code is running are picked up without `Handoff: Refresh`
+- Saving a change no longer reads the project data a second time
+- Generating a report no longer stops after 15 seconds on a busy machine
+
+## [0.18.2] — 2026-12-13
+
+### Fixed
+
+- Gantt chart: parent/child aggregation now follows actual directory nesting instead of id dot-notation — a task created under a parent via `parent_id` (handoff-mcp) no longer needs a dotted id (e.g. `t24.1`) to roll up into its parent's bar. Fixes task hierarchies that were created with non-dot-convention ids (e.g. `api` nested under `backend`) silently disappearing from Gantt aggregation.
+
+## [0.18.1] — 2026-12-06
+
+### Fixed
+
+- Review Board: toggling a decision item's checkbox no longer destroys its `item_type`/`priority`/`assignee`/`date` attributes when a blank line separates the heading from the attribute block — previously this made the item unrecognizable as a decision type after the first toggle, so subsequent toggles stopped working
+- Review Board: checkboxes stay interactive after the body re-renders (stabilized the body-rendering effect so it doesn't needlessly reset them to disabled)
+
+## [0.18.0] — 2026-12-05
+
+### Improved
+
+- Review Board: full Markdown rendering — checkboxes (`- [ ]` / `- [x]`), fenced code blocks with syntax highlighting (highlight.js), headings, lists, blockquotes, tables, horizontal rules, inline code, bold, italic, and links now render properly in body and memo fields (previously only bold and links were supported)
+- Review Board: smart body expand/collapse — short bodies (≤ 10 source lines) show in full without a toggle; long bodies collapse with a "show more" button (replaces the previous `<details>` wrapper)
+- Review Board: memo Markdown rendering — the memo display mode now renders Markdown; input remains plain text
+- Review Board: single newlines preserved as `<br>` via dedicated breaks-mode engine (restores the pre-0.17 behavior lost in the markdown-it migration)
+- Review Board: `.review-md` scoped styles for card-width overflow (tables and code blocks scroll horizontally)
+- Decisions tab: full Markdown rendering (same engine as Review Board body)
+- Shared markdown-it engine: external links now open in a new tab with `target="_blank"` and `rel="noopener noreferrer"` (applies to Review Board and Document Viewer)
+- Shared markdown-it engine: `markdown-it-checkbox` plugin (MIT) adds read-only task-list checkboxes with a guard against false matches in prose text
+
+## [0.17.0] — 2026-11-29
+
+### Added
+
+- Roadmap View: MCP-sourced roadmap data via `handoff-mcp metrics` (~0.3 s) — replaces direct `.handoff/docs/` parsing for milestone fallback, enriches plan_subitems with `item_progress` and `depends_on`; falls back to file-based when MCP binary is unavailable
+- Roadmap View: migration prompt banner in milestone-fallback mode — guides users to create a plan document for richer roadmap tracking; click action shows an informational message
+- Roadmap View: `depends_on` labels on milestones — each milestone shows the milestones it depends on (← depends on: v0.3) sourced from MCP data
+- Roadmap View: milestone fallback when no plan document exists — projects with milestones but no plan document now show a roadmap of milestones with task-level progress
+
+## [0.16.1] — 2026-11-19
+
+### Fixed
+
+- Roadmap View: milestone progress now includes descendant tasks — a plan SubItem linking only a parent task (e.g. `t-verify`) automatically counts its children and grandchildren, matching the Metrics/Project Settings tab
+
 ## [0.16.0] — 2026-11-18
 
 ### Added

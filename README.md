@@ -43,7 +43,7 @@
 
 **Documents** — Browse the project's specs, designs and notes managed by handoff-mcp: a Documents sidebar, a Markdown viewer with section editing, a verification matrix per document, and a relationship graph.
 
-**Requirements Traceability** — See every requirement's priority, development stage, linked tasks and code/test references in the Requirements view and the Requirements Explorer sidebar. Coverage also appears on Kanban cards, Gantt bars and task details. Requires handoff-mcp 0.36.0 or later.
+**Requirements Traceability** — See every requirement's priority, development stage, linked tasks and code/test references in the Requirements view and the Requirements Explorer sidebar. Coverage also appears on Kanban cards, Gantt bars and task details. Changing a task's status also updates the `dev_stage` of its linked requirements, and `Handoff: Check and Repair dev_stage` finds and repairs older mismatches (both need handoff-mcp 0.51.2 or later). Requires handoff-mcp 0.36.0 or later.
 
 **Multi-Worktree Overview** — When several AI agents work in parallel git worktrees, the Dashboard shows each agent, its claimed tasks, progress per worktree and merge status against `main`.
 
@@ -196,6 +196,7 @@ All commands are available via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+
 | `Handoff: Cancel Timer`          | Discard timer without saving             |
 | `Handoff: Timer Actions`         | Quick pick for timer controls            |
 | `Handoff: Set Referral Status`   | Update a cross-project referral status   |
+| `Handoff: Check and Repair dev_stage` | Compare `dev_stage` with the task states and repair it |
 
 ## Configuration
 
@@ -208,7 +209,7 @@ Key settings under `handoff.*` in VS Code Settings:
 | `handoff.defaultView`                    | `dashboard` | Default panel view when opening Handoff                        |
 | `handoff.statusBar.enabled`              | `true`      | Show task count and timer in the status bar                    |
 | `handoff.gantt.defaultScale`             | `day`       | Gantt chart time scale (`day` or `week`)                       |
-| `handoff.timeTracker.idleTimeoutMinutes` | `3`         | Minutes of inactivity before pausing the timer                 |
+| `handoff.timeTracker.idleTimeoutMinutes` | `10`        | Minutes of inactivity before pausing the timer                 |
 | `handoff.taskExplorer.sortBy`            | `order`     | Default sort: `order`, `priority`, `updated`, `created`, `due` |
 
 For the full list of 22 settings plus `config.toml` reference, see [Configuration](docs/wiki/Configuration.md).
