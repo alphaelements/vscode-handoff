@@ -2,6 +2,94 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.18.4] — 2026-12-24
+
+### Fixed
+
+- Timer: idle time is no longer added to a task's actual hours, also when you stop the timer after a break or reload the window. Time since your last activity counts only if you continue before the idle timeout (`handoff.timeTracker.idleTimeoutMinutes`)
+- Timer: hours that could not be saved are kept and recorded later, also after a window reload. If their task cannot be found, the task ID and minutes appear in the Handoff output channel
+- Timer: requests from handoff-mcp are picked up even if VS Code reports no file change. A request whose project or task is not loaded yet is kept for up to 5 minutes, then discarded with the reason in the Handoff output channel. While another window holds the timer, requests are left to that window
+- Timer: time saved by v0.18.2 or earlier that names no project is no longer added to a task that happens to have the same ID. The task ID and minutes appear in the Handoff output channel instead
+- Creating a task while handoff-mcp creates one no longer gives both the same ID (requires handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, tasks are created as before). If handoff-mcp does not confirm the new task, a message asks you to check the task list before creating it again
+- Verification matrix: sections are numbered as handoff-mcp numbers them (the text before the first heading is always section 0), so a matrix made in the extension no longer gets duplicate items or records on the wrong section when handoff-mcp syncs it. Existing matrices with the old numbers are shown correctly at once and repaired in the file the next time you change them. If the numbers cannot be matched to the headings for certain, the matrix is left unchanged and a warning tells you how to correct it
+- A change that could not be saved is now reported once, with the reason, instead of twice
+- After a change made while the project data is being read, the views no longer continue with the old data
+- A project that is deleted while VS Code is running disappears from the views without `Handoff: Refresh`. On Linux, a project created several directories deep at once is picked up as well
+- When two projects have a task with the same ID: an agent card on Home opens the task of the agent's own project, hiding a Gantt row no longer hides the row of the other project, and a task detail never shows the other project's checklist
+- Roadmap: items of a plan document that handoff-mcp cannot read are shown if the extension can read them. If it cannot either, the Roadmap names the document and the reason
+- Requirements dashboard: linked tasks show their titles instead of only their IDs
+- Create Task for Requirement creates the task in the project of the requirement's document, even if another project is active
+- Set dev_stage says why nothing was changed when the document no longer exists
+- Check and Repair dev_stage counts what remains after a repair in the same way as the check does
+- Timer: work done after the system clock was set back is recorded, and a window no longer overwrites the timer state of another window or of handoff-mcp
+- Undo / Redo: a late reply to one no longer hides that the other was refused
+- Temporary files that a killed process left among the documents are removed after an hour, the next time a document is saved
+- The trace tree is updated when only the titles in the report have changed
+- Edit Section (Documents tree) puts the cursor on the heading of the section: it used to stop too far up, by the length of the front matter. "Edit in source" finds the right line even while another program is writing the document
+
+## [0.18.3] — 2026-12-23
+
+### Added
+
+- Command `Handoff: Check and Repair dev_stage`: lists the requirements of the active project whose dev_stage does not match the states of their tasks, and repairs them after you confirm (requires handoff-mcp v0.51.2 or later)
+- Every control that sets a dev_stage by hand marks the choices that task states will overwrite
+
+### Fixed
+
+- Changing a task's status in the extension now updates the dev_stage of the requirements linked to it, as handoff-mcp does — from the status menu, the Kanban board, quick actions, the timer, claim / release, and Undo / Redo. Requires handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, the status is saved as before and a notice says that the dev_stage was not updated
+- Changes to documents (checks, dev_stage, references, links, metadata) no longer overwrite what handoff-mcp writes to the same document at the same time. This uses the documents lock of handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, the extension detects that the document has changed and applies your change to the new content. A change that cannot be saved is reported with the reason
+- Undo / Redo: a step that could not be saved stays in the history and shows the reason, so you can try it again or remove it
+- When two projects have a task with the same ID, changing or opening one of them no longer affects the other. This covers the task tree menu, Home, Board, Table, Team, Gantt, the Inspector, and Undo / Redo, also after you switch the active project
+- Timers record their hours on the project and task where they were started, also after you switch the active project: tasks with the same ID in two projects are timed and shown separately. A running timer is brought back after a window reload or restart, without counting the time VS Code was closed
+- Set dev_stage in the Requirements Explorer writes to the project the requirement belongs to, even if another project becomes active while the list is open
+- Tasks reopened with handoff-mcp v0.51.1 or earlier are no longer shown with their old completion date, and their age counts up to today
+- Completing a reopened task records the current time instead of keeping the earlier completion date
+- An open Inspector shows the new content when the trace report is generated again, including related items and run history, without selecting the item again
+- Linux: projects, documents, reports and timer requests in a `.handoff` directory created while VS Code is running are picked up without `Handoff: Refresh`
+- Saving a change no longer reads the project data a second time
+- Generating a report no longer stops after 15 seconds on a busy machine
+
+## [0.18.2] — 2026-12-13
+
+### Fixed
+
+- Gantt chart: parent/child aggregation now follows actual directory nesting instead of id dot-notation — a task created under a parent via `parent_id` (handoff-mcp) no longer needs a dotted id (e.g. `t24.1`) to roll up into its parent's bar. Fixes task hierarchies that were created with non-dot-convention ids (e.g. `api` nested under `backend`) silently disappearing from Gantt aggregation.
+
+## [0.18.1] — 2026-12-06
+
+### Fixed
+
+- Review Board: toggling a decision item's checkbox no longer destroys its `item_type`/`priority`/`assignee`/`date` attributes when a blank line separates the heading from the attribute block — previously this made the item unrecognizable as a decision type after the first toggle, so subsequent toggles stopped working
+- Review Board: checkboxes stay interactive after the body re-renders (stabilized the body-rendering effect so it doesn't needlessly reset them to disabled)
+
+## [0.18.0] — 2026-12-05
+
+### Improved
+
+- Review Board: full Markdown rendering — checkboxes (`- [ ]` / `- [x]`), fenced code blocks with syntax highlighting (highlight.js), headings, lists, blockquotes, tables, horizontal rules, inline code, bold, italic, and links now render properly in body and memo fields (previously only bold and links were supported)
+- Review Board: smart body expand/collapse — short bodies (≤ 10 source lines) show in full without a toggle; long bodies collapse with a "show more" button (replaces the previous `<details>` wrapper)
+- Review Board: memo Markdown rendering — the memo display mode now renders Markdown; input remains plain text
+- Review Board: single newlines preserved as `<br>` via dedicated breaks-mode engine (restores the pre-0.17 behavior lost in the markdown-it migration)
+- Review Board: `.review-md` scoped styles for card-width overflow (tables and code blocks scroll horizontally)
+- Decisions tab: full Markdown rendering (same engine as Review Board body)
+- Shared markdown-it engine: external links now open in a new tab with `target="_blank"` and `rel="noopener noreferrer"` (applies to Review Board and Document Viewer)
+- Shared markdown-it engine: `markdown-it-checkbox` plugin (MIT) adds read-only task-list checkboxes with a guard against false matches in prose text
+
+## [0.17.0] — 2026-11-29
+
+### Added
+
+- Roadmap View: MCP-sourced roadmap data via `handoff-mcp metrics` (~0.3 s) — replaces direct `.handoff/docs/` parsing for milestone fallback, enriches plan_subitems with `item_progress` and `depends_on`; falls back to file-based when MCP binary is unavailable
+- Roadmap View: migration prompt banner in milestone-fallback mode — guides users to create a plan document for richer roadmap tracking; click action shows an informational message
+- Roadmap View: `depends_on` labels on milestones — each milestone shows the milestones it depends on (← depends on: v0.3) sourced from MCP data
+- Roadmap View: milestone fallback when no plan document exists — projects with milestones but no plan document now show a roadmap of milestones with task-level progress
+
+## [0.16.1] — 2026-11-19
+
+### Fixed
+
+- Roadmap View: milestone progress now includes descendant tasks — a plan SubItem linking only a parent task (e.g. `t-verify`) automatically counts its children and grandchildren, matching the Metrics/Project Settings tab
+
 ## [0.16.0] — 2026-11-18
 
 ### Added
