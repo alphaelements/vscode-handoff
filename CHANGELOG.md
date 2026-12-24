@@ -2,6 +2,31 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.18.4] — 2026-12-24
+
+### Fixed
+
+- Timer: idle time is no longer added to a task's actual hours, also when you stop the timer after a break or reload the window. Time since your last activity counts only if you continue before the idle timeout (`handoff.timeTracker.idleTimeoutMinutes`)
+- Timer: hours that could not be saved are kept and recorded later, also after a window reload. If their task cannot be found, the task ID and minutes appear in the Handoff output channel
+- Timer: requests from handoff-mcp are picked up even if VS Code reports no file change. A request whose project or task is not loaded yet is kept for up to 5 minutes, then discarded with the reason in the Handoff output channel. While another window holds the timer, requests are left to that window
+- Timer: time saved by v0.18.2 or earlier that names no project is no longer added to a task that happens to have the same ID. The task ID and minutes appear in the Handoff output channel instead
+- Creating a task while handoff-mcp creates one no longer gives both the same ID (requires handoff-mcp v0.51.2 or later; with an older version, or without handoff-mcp, tasks are created as before). If handoff-mcp does not confirm the new task, a message asks you to check the task list before creating it again
+- Verification matrix: sections are numbered as handoff-mcp numbers them (the text before the first heading is always section 0), so a matrix made in the extension no longer gets duplicate items or records on the wrong section when handoff-mcp syncs it. Existing matrices with the old numbers are shown correctly at once and repaired in the file the next time you change them. If the numbers cannot be matched to the headings for certain, the matrix is left unchanged and a warning tells you how to correct it
+- A change that could not be saved is now reported once, with the reason, instead of twice
+- After a change made while the project data is being read, the views no longer continue with the old data
+- A project that is deleted while VS Code is running disappears from the views without `Handoff: Refresh`. On Linux, a project created several directories deep at once is picked up as well
+- When two projects have a task with the same ID: an agent card on Home opens the task of the agent's own project, hiding a Gantt row no longer hides the row of the other project, and a task detail never shows the other project's checklist
+- Roadmap: items of a plan document that handoff-mcp cannot read are shown if the extension can read them. If it cannot either, the Roadmap names the document and the reason
+- Requirements dashboard: linked tasks show their titles instead of only their IDs
+- Create Task for Requirement creates the task in the project of the requirement's document, even if another project is active
+- Set dev_stage says why nothing was changed when the document no longer exists
+- Check and Repair dev_stage counts what remains after a repair in the same way as the check does
+- Timer: work done after the system clock was set back is recorded, and a window no longer overwrites the timer state of another window or of handoff-mcp
+- Undo / Redo: a late reply to one no longer hides that the other was refused
+- Temporary files that a killed process left among the documents are removed after an hour, the next time a document is saved
+- The trace tree is updated when only the titles in the report have changed
+- Edit Section (Documents tree) puts the cursor on the heading of the section: it used to stop too far up, by the length of the front matter. "Edit in source" finds the right line even while another program is writing the document
+
 ## [0.18.3] — 2026-12-23
 
 ### Added
