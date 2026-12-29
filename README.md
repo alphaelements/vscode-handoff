@@ -45,8 +45,6 @@
 
 **Requirements Traceability** — See every requirement's priority, development stage, linked tasks and code/test references in the Requirements view and the Requirements Explorer sidebar. Coverage also appears on Kanban cards, Gantt bars and task details. Changing a task's status also updates the `dev_stage` of its linked requirements, and `Handoff: Check and Repair dev_stage` finds and repairs older mismatches (both need handoff-mcp 0.51.2 or later). Requires handoff-mcp 0.36.0 or later.
 
-**Multi-Worktree Overview** — When several AI agents work in parallel git worktrees, the Dashboard shows each agent, its claimed tasks, progress per worktree and merge status against `main`.
-
 **PDF & Report Export** — Export individual documents, reports, or entire project bundles to PDF via Typst or WeasyPrint. Template picker for branded output. Chart images embedded in report sections.
 
 **Chart Image Export** — Export dashboard, Gantt, Kanban board, and metrics charts as PNG via MCP file-channel requests. SVG legends with series labels and Y-axis units on all chart types.
