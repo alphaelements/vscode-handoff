@@ -2,6 +2,32 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.18.5] — 2026-12-29
+
+### Fixed
+
+- Review Board: the extension reads and writes the board by the same rules as handoff-mcp. A choice you tick is enough to answer a decision, a memo keeps its lines (also below `メモ:` and after a full-width colon), a heading inside a code block no longer splits an item, and resolving the last item keeps what follows it. A memo or a decision that would damage the board is refused with the reason, and the text you typed stays in the editor
+- Review Board: ticking a choice changes the line you clicked, also with nested lists, code blocks, `*`, `+` and numbered lists. If you tick a choice that is not counted as an answer, the item says so and asks you to write it in the memo as well
+- Review Board: resolving an item records the choices, the memo and the item's attributes, as handoff-mcp does. Resolving an answered decision or a provisional item asks first: keep the answer only (the default, adds your text to the memo and leaves the item for the AI session), resolve anyway, or go back
+- Review Board: images are looked up from `.handoff/`, then from the project folder, so paths such as `../design/a.png` are shown, also in a git worktree whose `.handoff` is a link. The tooltip of an image that is not found names the places that were checked. Files outside the project are neither read nor written
+- VRT comparison opened from the Review Board: the first golden image can be approved, and approval is disabled when the path of the actual image matches two different files
+- Task detail: the last plan item of a task can be unlinked, and linking or unlinking a requirement no longer changes the plan items (or the other way round). Notices of handoff-mcp about links it kept are shown
+- Items of plan documents are no longer counted as requirements in the summary, the coverage figures and the requirements view, and they no longer block a task's readiness
+- Roadmap: tasks that wait for a review are counted next to the finished ones ("0/4 (4 in review)"), so an item that is "Implemented" no longer looks as if nothing had been done
+- Review Board: if a memo changes elsewhere while you are typing, the newer memo is shown before your text can replace it. A memo that starts with a code fence or contains a `# ` heading is refused, because the board could not give it back
+- Requirements view: the table, the list and the P0 count cover the active project only. A task opened by its ID alone shows its spec coverage, a document linked through several items is listed once, and check items no longer lower a task's coverage
+- macOS: documents can be saved again when the installed handoff-mcp cannot be run on this machine
+- A document with a very long, specially crafted heading (for example thousands of unclosed `<!--` or `[[`) no longer freezes the extension for seconds
+- A `config.toml` saved with a UTF-8 byte order mark is read instead of being treated as empty
+
+### Removed
+
+- The worktrees card on Home (agents, claimed tasks, progress and merge status per git worktree), the worktree mark of a session and the command `Handoff: Filter by Worktree`. Claiming and releasing tasks, the lock shown on a task, and the timer's protection against counting twice work as before
+
+### Security
+
+- Updated markdown-it, smol-toml, DOMPurify and es-toolkit to versions without known vulnerabilities
+
 ## [0.18.4] — 2026-12-24
 
 ### Fixed
