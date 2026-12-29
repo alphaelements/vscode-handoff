@@ -2,6 +2,30 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.19.0] — 2026-12-30
+
+### Added
+
+The Roadmap needs handoff-mcp 0.52.0 or later.
+
+- Roadmap by plan: each plan with its progress and items, and for the plan you select the work that comes next, why the rest waits, and a request you can copy to have an AI session go on with it
+- Roadmap: open tasks that are on no plan are listed. Put one on a plan item, or keep it off the roadmap, from there. When you create a task that lands on no plan, you can put it on one right away
+- Roadmap: how a plan is worked on (when found bugs are fixed, how often you approve, and so on) is shown in words with where each value comes from, and can be changed. Changes that take a decision out of your hands ask first
+- Roadmap: found bugs and improvements that wait for triage, and whether your approval covers the plan
+- Review Board: a decision the work goes on with says so until you answer, and the recommended choice is marked
+- A task that waits for its branch to be merged is no longer marked as done without asking
+- handoff-mcp installed with `npm install -g handoff-mcp-server` is found without setting `handoff.mcp.path`
+
+### Fixed
+
+- Review Board: a tick on a nested choice, or on one that starts with `*`, `+` or a number, counts as an answer and is kept in the decision record when you resolve the item, as in handoff-mcp 0.52.0. The item no longer says that such a tick does not count
+- macOS and Windows: a project folder that is moved into the workspace is listed without a refresh
+
+### Removed
+
+- The time tracker: the automatic timing of tasks in progress, its buttons and status bar item, the four timer commands and the `handoff.timeTracker.*` settings. Hours are still shown, and logged by hand or by handoff-mcp. With it goes the notice that another worktree manages the timer
+- At the first start, timer files that an older version left in `.handoff/timer/` are removed, because handoff-mcp would add their old running time to a task. Time the old version had not recorded yet is named in the Handoff output channel, not added. If a project's `config.toml` sets `timer_provider = "vscode"`, remove that line: handoff-mcp would wait for a timer that no longer exists
+
 ## [0.18.5] — 2026-12-29
 
 ### Fixed

@@ -19,7 +19,7 @@
 
 ## Features
 
-**Task Explorer** — Tree view with status icons, priority badges, and milestone filtering. Click any task to open its detail panel with done-criteria checklist, schedule, and time tracking.
+**Task Explorer** — Tree view with status icons, priority badges, and milestone filtering. Click any task to open its detail panel with done-criteria checklist, schedule, and logged hours.
 
 **Nested Workspaces** — Recursively scans a workspace for multiple `.handoff/` directories (e.g. a monorepo with sub-projects), groups tasks by project in the Task Explorer, and tags task cards with a project badge. A shared project selector filters the Dashboard, Gantt Chart, Metrics, Team Panel, and Session Timeline consistently, with your selection remembered across reloads.
 
@@ -35,7 +35,7 @@
 
 ![Metrics](docs/screenshots/metrics.png)
 
-**Time Tracker** — Start/stop timer linked to the active task. Idle detection pauses automatically. Accumulated time persists across VS Code restarts. AI agents can control the timer remotely via [handoff-mcp](https://github.com/alphaelements/handoff-mcp) — start, stop, pause, and resume from the coding session.
+**Actual hours** — Log the hours spent on a task from its detail or with `Handoff: Log Time`, and compare them with the estimate. AI agents record theirs with `handoff_log_time` of [handoff-mcp](https://github.com/alphaelements/handoff-mcp).
 
 **Session Browser** — Browse AI session history with summaries, decisions, blockers, and file pointers from each handoff.
 
@@ -55,7 +55,7 @@
 
 **HTML Mock Preview** — Preview GUI mock HTML files directly in the extension with one click from document sections.
 
-**Roadmap View** — Visual phase-progress timeline showing project phases with completion status and date ranges.
+**Roadmap View** — Your plans with their progress, the work that comes next and why the rest waits, tasks that are on no plan, and how each plan is worked on. Copy a request to have an AI session go on with a plan. Needs handoff-mcp 0.52.0 or later; older versions show a simple list of plan items.
 
 **Test Spec Panel** — View test specifications with method, environment, preconditions, and steps. Navigate from requirement to its verifying test items.
 
@@ -153,7 +153,7 @@ Open the folder containing `.handoff/` in VS Code. The extension activates autom
 
 - **Task Explorer** appears in the sidebar
 - **Dashboard** is available via `Ctrl+Shift+P` / `Cmd+Shift+P` → `Handoff: Open Dashboard`
-- **Status Bar** shows task counts and active timer
+- **Status Bar** shows task counts
 
 ### Requirements
 
@@ -189,10 +189,6 @@ All commands are available via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+
 | `Handoff: Toggle Done Criterion`      | Check/uncheck a done criterion                         |
 | `Handoff: Set Display Order`          | Set task display order                                 |
 | `Handoff: Log Time`                   | Log hours to a task                                    |
-| `Handoff: Pause Timer`                | Pause the running timer                                |
-| `Handoff: Stop Timer`                 | Stop timer and save elapsed time                       |
-| `Handoff: Cancel Timer`               | Discard timer without saving                           |
-| `Handoff: Timer Actions`              | Quick pick for timer controls                          |
 | `Handoff: Set Referral Status`        | Update a cross-project referral status                 |
 | `Handoff: Check and Repair dev_stage` | Compare `dev_stage` with the task states and repair it |
 
@@ -205,9 +201,8 @@ Key settings under `handoff.*` in VS Code Settings:
 | `handoff.autoRefresh`                    | `true`      | Watch `.handoff/` for changes and refresh automatically        |
 | `handoff.locale`                         | `"auto"`    | UI language (`en` or `ja`). `auto` = follow VS Code            |
 | `handoff.defaultView`                    | `dashboard` | Default panel view when opening Handoff                        |
-| `handoff.statusBar.enabled`              | `true`      | Show task count and timer in the status bar                    |
+| `handoff.statusBar.enabled`              | `true`      | Show task count in the status bar                              |
 | `handoff.gantt.defaultScale`             | `day`       | Gantt chart time scale (`day` or `week`)                       |
-| `handoff.timeTracker.idleTimeoutMinutes` | `10`        | Minutes of inactivity before pausing the timer                 |
 | `handoff.taskExplorer.sortBy`            | `order`     | Default sort: `order`, `priority`, `updated`, `created`, `due` |
 
 For the full list of 22 settings plus `config.toml` reference, see [Configuration](docs/wiki/Configuration.md).
@@ -244,7 +239,7 @@ Found a bug or have a feature request? Please [open an issue](https://github.com
 
 For detailed guides on each feature, see the [Wiki](docs/wiki/Home.md):
 
-[Getting Started](docs/wiki/Getting-Started.md) · [Task Explorer](docs/wiki/Task-Explorer.md) · [Task Detail](docs/wiki/Task-Detail.md) · [Dashboard](docs/wiki/Dashboard.md) · [Gantt Chart](docs/wiki/Gantt-Chart.md) · [Metrics](docs/wiki/Metrics.md) · [Time Tracker](docs/wiki/Time-Tracker.md) · [Session Browser](docs/wiki/Session-Browser.md) · [Team Panel](docs/wiki/Team-Panel.md) · [Configuration](docs/wiki/Configuration.md) · [FAQ](docs/wiki/FAQ.md)
+[Getting Started](docs/wiki/Getting-Started.md) · [Task Explorer](docs/wiki/Task-Explorer.md) · [Task Detail](docs/wiki/Task-Detail.md) · [Dashboard](docs/wiki/Dashboard.md) · [Gantt Chart](docs/wiki/Gantt-Chart.md) · [Metrics](docs/wiki/Metrics.md) · [Session Browser](docs/wiki/Session-Browser.md) · [Team Panel](docs/wiki/Team-Panel.md) · [Configuration](docs/wiki/Configuration.md) · [FAQ](docs/wiki/FAQ.md)
 
 ## Links
 
