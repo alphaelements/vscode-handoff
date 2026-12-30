@@ -2,6 +2,34 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
+## [0.20.0] — 2026-12-30
+
+### Added
+
+- Home shows progress, effort and budget first, then today's tasks and the daily closing next to each other. Long lists keep to a maximum height and scroll inside their block, so Home stays short in a large project. The columns follow the width of Home, also next to the Inspector
+- Home: milestones that are open come first, by urgency; finished ones are behind a button. Completion is now the share of finished tasks, with the hours used next to it. The effort donut is smaller, and finished milestones share one part of its ring
+- The Inspector is there only while something is selected, so every view has the whole width until you open a task or another item. What you clicked stays in its place
+- Home: today's tasks are sorted by what is under way, then by due date. While you press buttons there, the rows stay where they are, so a second click at the same place never changes another task
+- Roadmap: a whole plan can be shown in the Gantt chart, and the plan filter of the Gantt chart includes the tasks linked to the items of a plan
+- Project settings: finished milestones are behind a button, like on Home. The label list in Metrics scrolls and says how many labels there are
+- A task shows the task it was found with, and a session shows the plan, items and track it works on
+- Review Board: items with the English labels of handoff-mcp 0.53.0 (`Confirmed`, `Memo:`) can be read and answered
+
+### Changed
+
+- With handoff-mcp 0.52.0 or later, the status of a task is changed through it, so its checks apply (for example an estimate before a task goes to review or done) and what it refuses is shown with the reason. Without it, or with an older version, the extension writes the file as before
+- Forked and merged sessions end up as the ones handoff-mcp makes. A merge is refused when a session was changed meanwhile
+
+### Fixed
+
+- Review Board: an answer and an item handoff-mcp adds at the same moment no longer overwrite each other (needs handoff-mcp 0.52.0 or later)
+- Review Board: what you press right after each other on one item is all kept. The second change used to be refused as made elsewhere
+- Review Board: only the list scrolls, not the page around it as well
+- Roadmap: many tasks off the roadmap scroll in a box of their own, and no longer push the plans out of view
+- A list in brackets within a title or a note, such as `[ - ]` or `[ 1,  2 ]`, no longer keeps a task from being saved or gets changed
+- `Handoff: Set Display Order` takes whole numbers only. With another number, handoff-mcp could not read the tasks of the project
+- Home narrowed to a project or an assignee keeps the dates and colors of the milestones
+
 ## [0.19.0] — 2026-12-30
 
 ### Added
