@@ -7,7 +7,8 @@ All notable changes to the Handoff VSCode extension will be documented here.
 ### Added
 
 - Home shows progress, effort and budget first, then today's tasks and the daily closing next to each other. Long lists keep to a maximum height and scroll inside their block, so Home stays short in a large project. The columns follow the width of Home, also next to the Inspector
-- Home: milestones that are open come first, by urgency; finished ones are behind a button. Completion is now the share of finished tasks, with the hours used next to it. The donut is gone
+- Home: milestones that are open come first, by urgency; finished ones are behind a button. Completion is now the share of finished tasks, with the hours used next to it. The effort donut is smaller, and finished milestones share one part of its ring
+- The Inspector is there only while something is selected, so every view has the whole width until you open a task or another item. What you clicked stays in its place
 - Home: today's tasks are sorted by what is under way, then by due date. While you press buttons there, the rows stay where they are, so a second click at the same place never changes another task
 - Roadmap: a whole plan can be shown in the Gantt chart, and the plan filter of the Gantt chart includes the tasks linked to the items of a plan
 - Project settings: finished milestones are behind a button, like on Home. The label list in Metrics scrolls and says how many labels there are
