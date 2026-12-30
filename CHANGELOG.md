@@ -2,7 +2,7 @@
 
 All notable changes to the Handoff VSCode extension will be documented here.
 
-## [Unreleased]
+## [0.20.0] — 2026-12-30
 
 ### Added
 
