@@ -23,6 +23,10 @@ All notable changes to the Handoff VSCode extension will be documented here.
 ### Fixed
 
 - Review Board: an answer and an item handoff-mcp adds at the same moment no longer overwrite each other (needs handoff-mcp 0.52.0 or later)
+- Review Board: what you press right after each other on one item is all kept. The second change used to be refused as made elsewhere
+- Review Board: only the list scrolls, not the page around it as well
+- Roadmap: many tasks off the roadmap scroll in a box of their own, and no longer push the plans out of view
+- A list in brackets within a title or a note, such as `[ - ]` or `[ 1,  2 ]`, no longer keeps a task from being saved or gets changed
 - `Handoff: Set Display Order` takes whole numbers only. With another number, handoff-mcp could not read the tasks of the project
 - Home narrowed to a project or an assignee keeps the dates and colors of the milestones
 
